@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Español ELE: Oraciones Temporales — Guía Ordenada Paso a Paso</title>
+    <style>
+        /* =====================================================================
+           SISTEMA DE DISEÑO EDITORIAL ELE (CSS MODERNO AUTOCONTENIDO)
+           ===================================================================== */
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border-subtle: #e2e8f0;
+
+            /* Paleta Bloque 1: Indicativo (Azul) */
+            --ind-primary: #1d4ed8;
+            --ind-dark: #1e3a8a;
+            --ind-light: #eff6ff;
+            --ind-border: #bfdbfe;
+            --ind-badge: #dbeafe;
+
+            /* Paleta Bloque 2: Infinitivo (Verde Esmeralda) */
+            --inf-primary: #047857;
+            --inf-dark: #064e3b;
+            --inf-light: #ecfdf5;
+            --inf-border: #a7f3d0;
+            --inf-badge: #d1fae5;
+
+            /* Paleta Bloque 3: Presente de Subjuntivo (Ámbar / Naranja) */
+            --sub-primary: #c2410c;
+            --sub-dark: #7c2d12;
+            --sub-light: #fff7ed;
+            --sub-border: #fed7aa;
+            --sub-badge: #ffedd5;
+
+            /* Estados de evaluación */
+            --ok-bg: #dcfce7;
+            --ok-border: #22c55e;
+            --ok-text: #14532d;
+            --err-bg: #fee2e2;
+            --err-border: #ef4444;
+            --err-text: #7f1d1d;
+
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =====================================================================
+           ENCABEZADO Y BARRA DE NAVEGACIÓN FIJA
+           ===================================================================== */
+        .hero-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 2.75rem 1.25rem 2.25rem;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f1f5f9;
+        }
+
+        .hero-header h1 {
+            font-size: clamp(1.75rem, 4vw, 2.65rem);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-subtitle {
+            color: #cbd5e1;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 780px;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.65rem 1rem;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-inner {
+            max-width: 1020px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-ind { background: var(--ind-light); color: var(--ind-dark); border-color: var(--ind-border); }
+        .nav-ind:hover { background: var(--ind-badge); }
+
+        .nav-inf { background: var(--inf-light); color: var(--inf-dark); border-color: var(--inf-border); }
+        .nav-inf:hover { background: var(--inf-badge); }
+
+        .nav-sub { background: var(--sub-light); color: var(--sub-dark); border-color: var(--sub-border); }
+        .nav-sub:hover { background: var(--sub-badge); }
+
+        .nav-extra { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+        .nav-extra:hover { background: #e2e8f0; }
+
+        /* =====================================================================
+           ESTRUCTURA DE BLOQUES SECUENCIALES (1 AL 5)
+           ===================================================================== */
+        main.main-content {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        /* Mapa visual rápido de los 3 pasos */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .roadmap-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .roadmap-step {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .block-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            border: 2px solid var(--border-subtle);
+            overflow: hidden;
+            scroll-margin-top: 72px;
+        }
+
+        .block-section.theme-ind { border-color: var(--ind-border); }
+        .block-section.theme-inf { border-color: var(--inf-border); }
+        .block-section.theme-sub { border-color: var(--sub-border); }
+
+        .block-header {
+            padding: 1.75rem;
+            color: #ffffff;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .theme-ind .block-header { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+        .theme-inf .block-header { background: linear-gradient(135deg, #064e3b, #059669); }
+        .theme-sub .block-header { background: linear-gradient(135deg, #9a3412, #ea580c); }
+        .theme-read .block-header { background: linear-gradient(135deg, #1e293b, #334155); }
+        .theme-quiz .block-header { background: linear-gradient(135deg, #312e81, #4f46e5); }
+
+        .block-number {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.28rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .block-header h2 {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .block-header p {
+            margin-top: 0.45rem;
+            font-size: 0.96rem;
+            opacity: 0.94;
+            max-width: 720px;
+        }
+
+        .block-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-toggle-all {
+            background: rgba(255, 255, 255, 0.18);
+            hover: background: rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-toggle-all:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .block-body {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Cajas pedagógicas de explicación y alerta */
+        .pedagogy-box {
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        .theme-ind .pedagogy-box { background: var(--ind-light); border: 1px solid var(--ind-border); }
+        .theme-inf .pedagogy-box { background: var(--inf-light); border: 1px solid var(--inf-border); }
+        .theme-sub .pedagogy-box { background: var(--sub-light); border: 1px solid var(--sub-border); }
+
+        .pedagogy-box h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .alert-box {
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            color: #7f1d1d;
+            font-size: 0.92rem;
+        }
+
+        .alert-box strong.alert-title {
+            display: block;
+            font-size: 0.98rem;
+            margin-bottom: 0.3rem;
+            color: #991b1b;
+        }
+
+        .contrast-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.65rem;
+        }
+
+        .contrast-bad {
+            background: #ffffff;
+            border: 1px solid #fca5a5;
+            padding: 0.45rem 0.8rem;
+            border-radius: 8px;
+            text-decoration: line-through;
+            color: #b91c1c;
+            font-size: 0.88rem;
+        }
+
+        .contrast-good {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            padding: 0.45rem 0.8rem;
+            border-radius: 8px;
+            color: #065f46;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        /* =====================================================================
+           FICHAS INDIVIDUALES DE CONECTORES Y DESPLEGABLES (<details>)
+           ===================================================================== */
+        .connectors-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .connector-card {
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            background: #ffffff;
+            padding: 1.25rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .theme-ind .connector-card:hover { border-color: #93c5fd; }
+        .theme-inf .connector-card:hover { border-color: #6ee7b7; }
+        .theme-sub .connector-card:hover { border-color: #fdba74; }
+
+        .connector-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .connector-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .connector-idx {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .theme-ind .connector-idx { background: var(--ind-badge); color: var(--ind-dark); }
+        .theme-inf .connector-idx { background: var(--inf-badge); color: var(--inf-dark); }
+        .theme-sub .connector-idx { background: var(--sub-badge); color: var(--sub-dark); }
+
+        .connector-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .connector-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .theme-ind .connector-tag { background: var(--ind-light); color: var(--ind-primary); border: 1px solid var(--ind-border); }
+        .theme-inf .connector-tag { background: var(--inf-light); color: var(--inf-primary); border: 1px solid var(--inf-border); }
+        .theme-sub .connector-tag { background: var(--sub-light); color: var(--sub-primary); border: 1px solid var(--sub-border); }
+
+        .connector-desc {
+            color: var(--text-body);
+            font-size: 0.96rem;
+            margin-bottom: 0.9rem;
+        }
+
+        /* Pestaña desplegable de 5 ejemplos */
+        details.examples-drawer {
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        details.examples-drawer summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 0.72rem 1rem;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        details.examples-drawer summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .theme-ind details.examples-drawer summary { color: var(--ind-dark); background: var(--ind-light); }
+        .theme-ind details.examples-drawer summary:hover { background: var(--ind-badge); }
+
+        .theme-inf details.examples-drawer summary { color: var(--inf-dark); background: var(--inf-light); }
+        .theme-inf details.examples-drawer summary:hover { background: var(--inf-badge); }
+
+        .theme-sub details.examples-drawer summary { color: var(--sub-dark); background: var(--sub-light); }
+        .theme-sub details.examples-drawer summary:hover { background: var(--sub-badge); }
+
+        .chevron {
+            display: inline-block;
+            transition: transform 0.25s ease;
+            font-size: 0.85rem;
+        }
+
+        details[open] > summary .chevron {
+            transform: rotate(180deg);
+        }
+
+        .examples-list {
+            padding: 0.95rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            border-top: 1px solid var(--border-subtle);
+            background: #ffffff;
+        }
+
+        .example-item {
+            padding: 0.7rem 0.9rem;
+            border-radius: 8px;
+            background: #f8fafc;
+            border-left: 3.5px solid #94a3b8;
+        }
+
+        .theme-ind .example-item { border-left-color: var(--ind-primary); }
+        .theme-inf .example-item { border-left-color: var(--inf-primary); }
+        .theme-sub .example-item { border-left-color: var(--sub-primary); }
+
+        .example-sentence {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .nx {
+            font-weight: 800;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            color: #0f172a;
+        }
+
+        .v-ind {
+            background: var(--ind-badge);
+            color: var(--ind-dark);
+            font-weight: 800;
+            padding: 0.1rem 0.42rem;
+            border-radius: 5px;
+        }
+
+        .v-inf {
+            background: var(--inf-badge);
+            color: var(--inf-dark);
+            font-weight: 800;
+            padding: 0.1rem 0.42rem;
+            border-radius: 5px;
+        }
+
+        .v-sub {
+            background: var(--sub-badge);
+            color: var(--sub-dark);
+            font-weight: 800;
+            padding: 0.1rem 0.42rem;
+            border-radius: 5px;
+        }
+
+        .example-note {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* Recordatorio desplegable de conjugación en Bloque 3 */
+        details.conjugation-drawer {
+            border: 1.5px solid var(--sub-border);
+            border-radius: var(--radius-md);
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        details.conjugation-drawer summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 0.9rem 1.15rem;
+            background: #fffbeb;
+            color: #92400e;
+            font-weight: 800;
+            font-size: 0.94rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        details.conjugation-drawer summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .conj-content {
+            padding: 1.15rem;
+            border-top: 1px solid var(--sub-border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+            font-size: 0.88rem;
+        }
+
+        .conj-card {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .conj-card h4 {
+            color: var(--sub-dark);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        /* =====================================================================
+           BLOQUE 4: LECTURA COMPRENSIVA INTERACTIVA
+           ===================================================================== */
+        .reading-article {
+            background: #fffdf9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            font-size: 1.03rem;
+            line-height: 1.8;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .legend-bar {
+            display: none;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .legend-bar.visible {
+            display: flex;
+        }
+
+        body.hl-on .hl-ind {
+            background: var(--ind-badge);
+            color: var(--ind-dark);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--ind-primary);
+        }
+
+        body.hl-on .hl-inf {
+            background: var(--inf-badge);
+            color: var(--inf-dark);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--inf-primary);
+        }
+
+        body.hl-on .hl-sub {
+            background: var(--sub-badge);
+            color: var(--sub-dark);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--sub-primary);
+        }
+
+        /* =====================================================================
+           BLOQUE 5: PRÁCTICA INTERACTIVA (PARTE A Y PARTE B)
+           ===================================================================== */
+        .score-pill {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .score-pill small {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+        }
+
+        .score-pill strong {
+            font-size: 1.45rem;
+            color: #fde047;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #fde047;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            background: #f1f5f9;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+        }
+
+        .accent-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .accent-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #0f172a;
+        }
+
+        .accent-btn:hover {
+            background: #e0e7ff;
+            border-color: #6366f1;
+        }
+
+        .btn-reset {
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            background: #ffe4e6;
+        }
+
+        .quiz-card {
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .quiz-card.state-ok { border-color: var(--ok-border); background: #f0fdf4; }
+        .quiz-card.state-err { border-color: var(--err-border); background: #fef2f2; }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .q-num {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .opt-btn {
+            padding: 0.5rem 0.95rem;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all 0.15s;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .opt-btn.chosen-ok {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .opt-btn.chosen-err {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+        }
+
+        .fill-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.98rem;
+        }
+
+        .fill-input {
+            padding: 0.42rem 0.7rem;
+            border: 2px solid #a5b4fc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            width: 175px;
+            outline: none;
+        }
+
+        .fill-input:focus {
+            border-color: #4f46e5;
+        }
+
+        .fill-input.input-ok {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+        }
+
+        .fill-input.input-err {
+            border-color: #dc2626;
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .btn-check {
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            padding: 0.48rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-check:hover {
+            background: #4338ca;
+        }
+
+        .feedback-msg {
+            padding: 0.75rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .feedback-msg.ok { background: var(--ok-bg); color: var(--ok-text); }
+        .feedback-msg.err { background: var(--err-bg); color: var(--err-text); }
+
+        .hint-inline {
+            font-size: 0.82rem;
+            background: #fef3c7;
+            color: #78350f;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid #fde68a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 640px) {
+            .block-header, .block-body {
+                padding: 1.25rem;
+            }
+            .fill-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         ENCABEZADO PRINCIPAL
+         ===================================================================== -->
+    <header class="hero-header">
+        <div class="container">
+            <div class="badge-row">
+                <span class="pill">Español como Lengua Extranjera (ELE)</span>
+                <span class="pill">Niveles B1 – B2</span>
+                <span class="pill">Guía Progresiva en 3 Pasos</span>
+            </div>
+            <h1>Las Oraciones Temporales en Español</h1>
+            <p class="hero-subtitle">
+                Aprende de forma ordenada y paso a paso cuándo usar <strong>1. Modo Indicativo</strong>, <strong>2. Infinitivo</strong> y <strong>3. Presente de Subjuntivo</strong>. Despliega los ejemplos de cada conector y practica al final.
+            </p>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN RÁPIDA FIJA -->
+    <nav class="sticky-nav" aria-label="Navegación por bloques">
+        <div class="nav-inner">
+            <div class="nav-links">
+                <a href="#bloque-1" class="nav-link nav-ind">1. Indicativo (Rutina/Pasado)</a>
+                <a href="#bloque-2" class="nav-link nav-inf">2. Infinitivo (Mismo sujeto)</a>
+                <a href="#bloque-3" class="nav-link nav-sub">3. Subjuntivo (Futuro)</a>
+                <a href="#bloque-4" class="nav-link nav-extra">4. Lectura</a>
+                <a href="#bloque-5" class="nav-link nav-extra">5. Ejercicios (16)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- MAPA VISUAL DE LOS 3 BLOQUES EN ORDEN -->
+        <section aria-label="Esquema general del aprendizaje" class="roadmap-grid">
+            <div class="roadmap-card" style="border-top: 4px solid #1d4ed8;">
+                <span class="roadmap-step" style="color: #1d4ed8;">Paso 1 • Realidad y Experiencia</span>
+                <strong>Modo Indicativo</strong>
+                <p style="font-size: 0.88rem; color: #475569;">Para hábitos repetidos en el presente o hechos que ya ocurrieron en el pasado.</p>
+            </div>
+            <div class="roadmap-card" style="border-top: 4px solid #047857;">
+                <span class="roadmap-step" style="color: #047857;">Paso 2 • Sin "que" y Mismo Sujeto</span>
+                <strong>Infinitivo</strong>
+                <p style="font-size: 0.88rem; color: #475569;">Cuando el conector no lleva <em>"que"</em> y la misma persona hace ambas acciones.</p>
+            </div>
+            <div class="roadmap-card" style="border-top: 4px solid #c2410c;">
+                <span class="roadmap-step" style="color: #c2410c;">Paso 3 • Idea de Futuro</span>
+                <strong>Presente de Subjuntivo</strong>
+                <p style="font-size: 0.88rem; color: #475569;">Cuando la acción temporal todavía no ha sucedido. ¡Nunca se usa Futuro Simple!</p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BLOQUE 1: MODO INDICATIVO
+             ===================================================================== -->
+        <section id="bloque-1" class="block-section theme-ind" aria-labelledby="titulo-b1">
+            <div class="block-header">
+                <div>
+                    <span class="block-number">Bloque 1 de 3 • Punto de partida</span>
+                    <h2 id="titulo-b1">Modo Indicativo (Rutina habitual o pasado)</h2>
+                    <p>Situamos acciones reales: cosas que suceden siempre como costumbre o hechos que ya terminaron en el pasado.</p>
+                </div>
+                <div class="block-controls">
+                    <button type="button" class="btn-toggle-all" onclick="toggleBlockDrawers('bloque-1', true)">Abrir todos los ejemplos</button>
+                    <button type="button" class="btn-toggle-all" onclick="toggleBlockDrawers('bloque-1', false)">Cerrar todos</button>
+                </div>
+            </div>
+
+            <div class="block-body">
+                <div class="pedagogy-box">
+                    <h3>¿Cuándo y por qué usamos el Modo Indicativo?</h3>
+                    <p>
+                        En español, el <strong>Indicativo</strong> es el modo de la realidad y la experiencia comprobada. Lo usamos en las oraciones temporales en dos situaciones muy claras:
+                        <br><strong>1. Rutina habitual en presente:</strong> Acciones que se repiten siempre (<em>"Cuando llego a casa, me quito los zapatos"</em>).
+                        <br><strong>2. Hechos ocurridos en el pasado:</strong> Acciones que ya pasaron y son reales (<em>"Cuando llegué ayer, me quité los zapatos"</em>).
+                    </p>
+                </div>
+
+                <div class="alert-box">
+                    <strong class="alert-title">⚠️ ¡Cuidado! No confundas rutina con futuro:</strong>
+                    Si dices <em>"Cuando <strong>llego</strong> a casa, ceno"</em>, un nativo entiende que lo haces <strong>todos los días</strong>. Si quieres hablar de esta noche (futuro), deberás pasar al Bloque 3 (Subjuntivo).
+                </div>
+
+                <!-- Contenedor donde se renderizan las 6 fichas del Bloque 1 -->
+                <div id="connectors-ind" class="connectors-list"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BLOQUE 2: INFINITIVO
+             ===================================================================== -->
+        <section id="bloque-2" class="block-section theme-inf" aria-labelledby="titulo-b2">
+            <div class="block-header">
+                <div>
+                    <span class="block-number">Bloque 2 de 3 • Simplificación sin conjugar</span>
+                    <h2 id="titulo-b2">Infinitivo (Mismo sujeto y sin la palabra "que")</h2>
+                    <p>Expresamos acciones puntuales o generales de forma directa, sin conjugar el verbo.</p>
+                </div>
+                <div class="block-controls">
+                    <button type="button" class="btn-toggle-all" onclick="toggleBlockDrawers('bloque-2', true)">Abrir todos los ejemplos</button>
+                    <button type="button" class="btn-toggle-all" onclick="toggleBlockDrawers('bloque-2', false)">Cerrar todos</button>
+                </div>
+            </div>
+
+            <div class="block-body">
+                <div class="pedagogy-box">
+                    <h3>¿Cuándo y por qué usamos el Infinitivo?</h3>
+                    <p>
+                        Usamos el <strong>Infinitivo</strong> (<em>hablar, comer, vivir</em>) cuando se cumplen dos condiciones fáciles de recordar:
+                        <br><strong>1. El conector NO lleva la palabra "que":</strong> Fíjate en la diferencia entre <em>antes de que</em> (con verbo conjugado) y <em>antes de</em> (con infinitivo).
+                        <br><strong>2. Mismo sujeto:</strong> La misma persona realiza las dos acciones de la frase (<em>"<strong>Yo</strong> me lavo las manos antes de <strong>yo</strong> comer" → "Me lavo las manos antes de comer"</em>).
+                    </p>
+                </div>
+
+                <!-- Contenedor donde se renderizan las 5 fichas del Bloque 2 -->
+                <div id="connectors-inf" class="connectors-list"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BLOQUE 3: PRESENTE DE SUBJUNTIVO
+             ===================================================================== -->
+        <section id="bloque-3" class="block-section theme-sub" aria-labelledby="titulo-b3">
+            <div class="block-header">
+                <div>
+                    <span class="block-number">Bloque 3 de 3 • Proyección hacia el futuro</span>
+                    <h2 id="titulo-b3">Presente de Subjuntivo (Idea de futuro)</h2>
+                    <p>Usamos el Presente de Subjuntivo cuando la acción temporal todavía no ha sucedido.</p>
+                </div>
+                <div class="block-controls">
+                    <button type="button" class="btn-toggle-all" onclick="toggleBlockDrawers('bloque-3', true)">Abrir todos los ejemplos</button>
+                    <button type="button" class="btn-toggle-all" onclick="toggleBlockDrawers('bloque-3', false)">Cerrar todos</button>
+                </div>
+            </div>
+
+            <div class="block-body">
+                <div class="pedagogy-box">
+                    <h3>¿Cuándo y por qué usamos el Presente de Subjuntivo?</h3>
+                    <p>
+                        Cuando hablamos de un <strong>plan, promesa, orden o evento futuro</strong> que todavía no es realidad en el momento en que hablamos, el español exige <strong>Presente de Subjuntivo</strong> después del conector temporal. El verbo principal de la oración suele ir en Futuro (<em>iré, llamaremos</em>), Imperativo (<em>avísame, ven</em>) o perífrasis de futuro (<em>voy a salir</em>).
+                    </p>
+                </div>
+
+                <div class="alert-box">
+                    <strong class="alert-title">🚫 REGLA DE ORO: NUNCA uses Futuro Simple después de estos conectores</strong>
+                    En español es incorrecto decir <em>"cuando llegaré"</em> o <em>"en cuanto vendrá"</em>. Detrás del conector temporal usamos siempre <strong>Presente de Subjuntivo</strong>:
+                    <div class="contrast-mini">
+                        <span class="contrast-bad">✕ Cuando <strong>llegaré</strong> a Madrid, te escribiré.</span>
+                        <span class="contrast-good">✓ Cuando <strong>llegue</strong> a Madrid, te escribiré.</span>
+                    </div>
+                </div>
+
+                <!-- Recordatorio desplegable limpio de conjugación -->
+                <details class="conjugation-drawer">
+                    <summary>
+                        <span>📘 Recordatorio rápido: ¿Cómo se conjuga el Presente de Subjuntivo?</span>
+                        <span class="chevron">▼</span>
+                    </summary>
+                    <div class="conj-content">
+                        <div class="conj-card">
+                            <h4>1. Regulares (Cambio de vocal)</h4>
+                            <p>Parte de <strong>yo</strong> (presente), quita la <strong>-o</strong> y cambia la vocal:</p>
+                            <p style="margin-top: 0.35rem;"><strong>-AR → -E:</strong> habl<strong>e</strong>, habl<strong>es</strong>, habl<strong>e</strong>, habl<strong>emos</strong>, habl<strong>éis</strong>, habl<strong>en</strong></p>
+                            <p><strong>-ER/-IR → -A:</strong> com<strong>a</strong>, com<strong>as</strong>, com<strong>a</strong>, com<strong>amos</strong>, com<strong>áis</strong>, com<strong>an</strong></p>
+                        </div>
+                        <div class="conj-card">
+                            <h4>2. Cambios vocálicos y ortográficos</h4>
+                            <p><strong>e → ie:</strong> emp<strong>e</strong>zar → emp<strong>ie</strong>ce</p>
+                            <p><strong>o → ue:</strong> p<strong>o</strong>der → p<strong>ue</strong>da</p>
+                            <p><strong>e → i:</strong> p<strong>e</strong>dir → p<strong>i</strong>da</p>
+                            <p><strong>-gar → -gue:</strong> lle<strong>gar</strong> → lle<strong>gue</strong></p>
+                            <p><strong>-car → -que:</strong> bus<strong>car</strong> → bus<strong>que</strong></p>
+                        </div>
+                        <div class="conj-card">
+                            <h4>3. Irregulares muy frecuentes</h4>
+                            <p><strong>tener:</strong> tenga, tengas, tenga...</p>
+                            <p><strong>hacer:</strong> haga, hagas, haga...</p>
+                            <p><strong>venir:</strong> venga, vengas, venga...</p>
+                            <p><strong>saber:</strong> sepa, sepas, sepa...</p>
+                            <p><strong>salir:</strong> salga | <strong>ir:</strong> vaya | <strong>estar:</strong> esté</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Contenedor donde se renderizan las 8 fichas del Bloque 3 -->
+                <div id="connectors-sub" class="connectors-list"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BLOQUE 4: LECTURA COMPRENSIVA INTERACTIVA
+             ===================================================================== -->
+        <section id="bloque-4" class="block-section theme-read" aria-labelledby="titulo-b4">
+            <div class="block-header">
+                <div>
+                    <span class="block-number">Bloque 4 • Comprensión en contexto real</span>
+                    <h2 id="titulo-b4">Lectura: "Un viaje muy esperado a Granada"</h2>
+                    <p>Observa cómo conviven en una misma historia las rutinas (Indicativo), las acciones puntuales (Infinitivo) y los planes futuros (Subjuntivo).</p>
+                </div>
+                <div class="block-controls">
+                    <button type="button" id="btn-hl" class="btn-toggle-all" onclick="toggleHighlight()">✨ Resaltar tiempos en el texto</button>
+                </div>
+            </div>
+
+            <div class="block-body">
+                <div id="legend-bar" class="legend-bar">
+                    <span>Código de colores:</span>
+                    <span class="v-ind">Indicativo (Rutina / Pasado)</span>
+                    <span class="v-inf">Infinitivo (Mismo sujeto / Puntual)</span>
+                    <span class="v-sub">Presente de Subjuntivo (Futuro)</span>
+                </div>
+
+                <article class="reading-article">
+                    <p>
+                        A Clara le encanta viajar sola porque siente una libertad absoluta. Normalmente, <span class="hl-ind">cuando organiza</span> una escapada de fin de semana, siempre sigue el mismo ritual: <span class="hl-inf">antes de comprar</span> los billetes de tren, investiga en internet los barrios más tranquilos y apunta en una libreta las cafeterías con encanto.
+                    </p>
+                    <p>
+                        El mes pasado, por ejemplo, decidió visitar Toledo. <span class="hl-inf">Nada más llegar</span> a la estación, dejó su mochila en la consigna y caminó por las calles empedradas. <span class="hl-ind">Mientras paseaba</span> por el casco antiguo, empezó a llover con fuerza, así que entró en una librería antigua y estuvo leyendo <span class="hl-ind">hasta que dejó</span> de llover. <span class="hl-ind">En cuanto salió</span> el sol, subió a un mirador precioso para hacer fotografías.
+                    </p>
+                    <p>
+                        Ahora mismo está preparando su próxima aventura: el viernes viajará a Granada. Todavía está en la oficina trabajando, pero ya tiene todo planeado. <span class="hl-sub">Cuando termine</span> su jornada laboral hoy a las seis, irá directamente a casa para hacer la maleta. Quiere dejar todo listo <span class="hl-sub">antes de que llegue</span> su hermano a cenar con ella. Mañana, <span class="hl-sub">en cuanto aterrice</span> su avión en Andalucía, irá al centro para probar las famosas tapas. Además, le ha prometido a su madre que la llamará <span class="hl-sub">tan pronto como esté</span> instalada en el hotel. No piensa volver a casa <span class="hl-sub">hasta que conozca</span> cada rincón de la Alhambra.
+                    </p>
+                </article>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <h3 style="font-size: 1.15rem; font-weight: 800;">Preguntas de comprensión y gramática (6)</h3>
+                    <span id="read-score" style="font-size: 0.85rem; font-weight: 800; background: #e0e7ff; color: #3730a3; padding: 0.35rem 0.75rem; border-radius: 8px;">Aciertos: 0 / 6</span>
+                </div>
+
+                <div id="reading-questions" class="connectors-list"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BLOQUE 5: PRÁCTICA INTERACTIVA (16 EJERCICIOS)
+             ===================================================================== -->
+        <section id="bloque-5" class="block-section theme-quiz" aria-labelledby="titulo-b5">
+            <div class="block-header">
+                <div style="flex: 1;">
+                    <span class="block-number">Bloque 5 • Entrenamiento práctico</span>
+                    <h2 id="titulo-b5">Práctica Interactiva (16 Ejercicios)</h2>
+                    <p>Pon a prueba lo aprendido en los bloques 1, 2 y 3 con selección múltiple y conjugación escrita.</p>
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="score-pill">
+                    <small>Puntuación Global</small>
+                    <strong id="total-score">0 / 16</strong>
+                </div>
+            </div>
+
+            <div class="block-body">
+                <div class="quiz-toolbar">
+                    <div class="accent-bar">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: #475569;">Teclado de tildes:</span>
+                        <button type="button" class="accent-btn" onclick="insertChar('á')">á</button>
+                        <button type="button" class="accent-btn" onclick="insertChar('é')">é</button>
+                        <button type="button" class="accent-btn" onclick="insertChar('í')">í</button>
+                        <button type="button" class="accent-btn" onclick="insertChar('ó')">ó</button>
+                        <button type="button" class="accent-btn" onclick="insertChar('ú')">ú</button>
+                        <button type="button" class="accent-btn" onclick="insertChar('ñ')">ñ</button>
+                    </div>
+                    <button type="button" class="btn-reset" onclick="resetQuiz()">↻ Reiniciar los 16 ejercicios</button>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.25rem;">Parte A: Selección múltiple (Ejercicios 1 al 8)</h3>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1rem;">Elige la forma verbal adecuada según sea rutina/pasado (Indicativo), mismo sujeto (Infinitivo) o futuro (Subjuntivo).</p>
+                    <div id="partA-container" class="connectors-list"></div>
+                </div>
+
+                <div style="margin-top: 1rem;">
+                    <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.25rem;">Parte B: Escribe el verbo conjugado (Ejercicios 9 al 16)</h3>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1rem;">Completa cada oración con la forma correcta y pulsa <strong>Comprobar</strong>.</p>
+                    <div id="partB-container" class="connectors-list"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><strong>Español como Lengua Extranjera (ELE)</strong> • Guía ordenada paso a paso: Oraciones Temporales</p>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: DATOS GRAMATICALES, DESPLEGABLES Y EVALUACIÓN INTERACTIVA
+         ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // DATOS BLOQUE 1: MODO INDICATIVO (6 CONECTORES x 5 EJEMPLOS)
+        // ---------------------------------------------------------------------
+        const dataIndicativo = [
+            {
+                name: "Cuando",
+                tag: "Rutina presente o pasado",
+                desc: "Usamos <strong>«cuando» + Indicativo</strong> para hablar de hábitos que se repiten siempre en el presente o de acciones que ya sucedieron en el pasado.",
+                examples: [
+                    { text: "<span class='nx'>Cuando</span> <span class='v-ind'>llego</span> a casa del trabajo, me preparo un café caliente.", note: "Rutina habitual en presente (todos los días)." },
+                    { text: "<span class='nx'>Cuando</span> <span class='v-ind'>llueve</span> mucho en mi ciudad, tomo el metro en lugar de caminar.", note: "Hábito repetido cada vez que ocurre esa condición." },
+                    { text: "<span class='nx'>Cuando</span> <span class='v-ind'>era</span> pequeño, pasaba todos los veranos en el pueblo de mis abuelos.", note: "Acción habitual en el pasado (Pretérito Imperfecto)." },
+                    { text: "<span class='nx'>Cuando</span> <span class='v-ind'>entré</span> en la sala ayer, la película ya había empezado.", note: "Momento puntual en el pasado (Pretérito Indefinido)." },
+                    { text: "Mis padres siempre se alegran <span class='nx'>cuando</span> los <span class='v-ind'>visito</span> los domingos.", note: "Costumbre que se repite regularmente en el presente." }
+                ]
+            },
+            {
+                name: "Mientras",
+                tag: "Simultaneidad (presente o pasado)",
+                desc: "Usamos <strong>«mientras» + Indicativo</strong> para expresar dos acciones que ocurren al mismo tiempo como rutina en el presente o durante una escena en el pasado.",
+                examples: [
+                    { text: "<span class='nx'>Mientras</span> <span class='v-ind'>cocino</span> la cena, me gusta escuchar música clásica.", note: "Dos acciones simultáneas que forman parte de mi rutina." },
+                    { text: "<span class='nx'>Mientras</span> yo <span class='v-ind'>conducía</span> por la autopista, mi compañero miraba el mapa.", note: "Dos acciones paralelas en el pasado (Pretérito Imperfecto)." },
+                    { text: "Siempre tomo notas en mi cuaderno <span class='nx'>mientras</span> el profesor <span class='v-ind'>explica</span> la lección.", note: "Hábito habitual durante las clases." },
+                    { text: "<span class='nx'>Mientras</span> <span class='v-ind'>esperábamos</span> el tren en el andén, empezó a nevar.", note: "Acción en desarrollo en el pasado interrumpida por otra." },
+                    { text: "Los niños juegan en el jardín <span class='nx'>mientras</span> sus padres <span class='v-ind'>charlan</span> en la terraza.", note: "Descripción de una situación habitual en presente." }
+                ]
+            },
+            {
+                name: "Hasta que",
+                tag: "Límite temporal (rutina o pasado)",
+                desc: "Usamos <strong>«hasta que» + Indicativo</strong> para señalar el momento final de una acción que ocurre habitualmente o que ya terminó en el pasado.",
+                examples: [
+                    { text: "Ayer estuvimos estudiando en la biblioteca <span class='nx'>hasta que</span> <span class='v-ind'>cerraron</span>.", note: "Hecho pasado terminado (Pretérito Indefinido)." },
+                    { text: "Normalmente no me acuesto <span class='nx'>hasta que</span> <span class='v-ind'>termino</span> todas mis tareas.", note: "Rutina habitual en el presente." },
+                    { text: "El domingo pasado esperamos en la cafetería <span class='nx'>hasta que</span> <span class='v-ind'>dejó</span> de llover.", note: "Límite de una acción real que ya ocurrió ayer/el domingo." },
+                    { text: "Mi perro ladra en la puerta <span class='nx'>hasta que</span> alguien le <span class='v-ind'>abre</span>.", note: "Comportamiento repetido siempre en presente." },
+                    { text: "No supimos la verdad <span class='nx'>hasta que</span> Laura nos <span class='v-ind'>contó</span> toda la historia.", note: "Momento puntual en el pasado." }
+                ]
+            },
+            {
+                name: "Después de que",
+                tag: "Posterioridad (rutina o pasado)",
+                desc: "Usamos <strong>«después de que» + Indicativo</strong> para indicar que una acción sucede posteriormente a otra en el pasado o como costumbre en el presente.",
+                examples: [
+                    { text: "<span class='nx'>Después de que</span> <span class='v-ind'>acabó</span> el concierto, fuimos todos a cenar tapas.", note: "Secuencia de acciones ya ocurridas en el pasado." },
+                    { text: "Siempre salgo a pasear <span class='nx'>después de que</span> <span class='v-ind'>baja</span> el sol en verano.", note: "Rutina habitual en presente." },
+                    { text: "<span class='nx'>Después de que</span> los invitados se <span class='v-ind'>marcharon</span>, recogimos el salón.", note: "Hecho pasado concluido (Pretérito Indefinido)." },
+                    { text: "La calle queda muy tranquila <span class='nx'>después de que</span> <span class='v-ind'>pasa</span> el último autobús.", note: "Situación habitual que se repite cada noche." },
+                    { text: "Ayer te llamé justo <span class='nx'>después de que</span> <span class='v-ind'>salió</span> el director de la oficina.", note: "Acción puntual terminada en el pasado." }
+                ]
+            },
+            {
+                name: "En cuanto",
+                tag: "Inmediatez (rutina o pasado)",
+                desc: "Usamos <strong>«en cuanto» + Indicativo</strong> para expresar que la segunda acción ocurre inmediatamente después de la primera, como hábito o en el pasado.",
+                examples: [
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-ind'>recibí</span> tu mensaje ayer, te llamé por teléfono.", note: "Reacción inmediata en el pasado (Pretérito Indefinido)." },
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-ind'>suena</span> el despertador por la mañana, salto de la cama.", note: "Rutina diaria en el presente." },
+                    { text: "El público empezó a aplaudir <span class='nx'>en cuanto</span> <span class='v-ind'>apareció</span> la cantante en el escenario.", note: "Hecho real sucedido en el pasado." },
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-ind'>llego</span> a la oficina, reviso mi correo electrónico.", note: "Hábito laboral que repito cada día." },
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-ind'>paró</span> la tormenta, salimos a ver el arcoíris.", note: "Acción inmediata ocurrida en el pasado." }
+                ]
+            },
+            {
+                name: "Siempre que",
+                tag: "Frecuencia constante (cada vez que)",
+                desc: "Usamos <strong>«siempre que» + Indicativo</strong> con el significado de «cada vez que», para expresar acciones repetidas en el presente o en el pasado.",
+                examples: [
+                    { text: "<span class='nx'>Siempre que</span> <span class='v-ind'>viajamos</span> a Valencia, comemos paella frente al mar.", note: "Costumbre que se repite cada vez que viajamos." },
+                    { text: "<span class='nx'>Siempre que</span> <span class='v-ind'>tengo</span> una duda de gramática, consulto este diccionario.", note: "Hábito habitual en el presente." },
+                    { text: "<span class='nx'>Siempre que</span> <span class='v-ind'>íbamos</span> al cine de niños, comprábamos palomitas dulces.", note: "Costumbre repetida en el pasado (Imperfecto)." },
+                    { text: "Me pongo muy contento <span class='nx'>siempre que</span> <span class='v-ind'>recibo</span> noticias de mis amigos.", note: "Reacción habitual en presente." },
+                    { text: "<span class='nx'>Siempre que</span> <span class='v-ind'>hacía</span> buen tiempo, desayunábamos en el balcón.", note: "Rutina pasada repetida." }
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // DATOS BLOQUE 2: INFINITIVO (5 CONECTORES x 5 EJEMPLOS)
+        // ---------------------------------------------------------------------
+        const dataInfinitivo = [
+            {
+                name: "Al",
+                tag: "Momento puntual exacto (a + el)",
+                desc: "Usamos <strong>«al» + Infinitivo</strong> para expresar una acción puntual en el exacto momento en que ocurre otra (equivale a «cuando» + verbo). Muy frecuente en pasado.",
+                examples: [
+                    { text: "<span class='nx'>Al</span> <span class='v-inf'>entrar</span> en la habitación, encendí la luz inmediatamente.", note: "Momento puntual pasado: justo cuando entré." },
+                    { text: "<span class='nx'>Al</span> <span class='v-inf'>abrir</span> la puerta del apartamento, vimos un paquete en el suelo.", note: "Mismo sujeto (nosotros abrimos / nosotros vimos)." },
+                    { text: "<span class='nx'>Al</span> <span class='v-inf'>salir</span> del trabajo, siempre paso por la panadería.", note: "También funciona para rutinas con el mismo sujeto (yo)." },
+                    { text: "Se puso muy emocionada <span class='nx'>al</span> <span class='v-inf'>recibir</span> la carta de admisión.", note: "Reacción instantánea en un momento pasado." },
+                    { text: "<span class='nx'>Al</span> <span class='v-inf'>cruzar</span> la calle, mira siempre a ambos lados.", note: "Instrucción general dirigida al mismo sujeto (tú)." }
+                ]
+            },
+            {
+                name: "Antes de",
+                tag: "Anterioridad sin «que» (mismo sujeto)",
+                desc: "Usamos <strong>«antes de» + Infinitivo</strong> cuando no aparece la palabra <em>«que»</em> y el mismo sujeto realiza las dos acciones (en presente, pasado o futuro).",
+                examples: [
+                    { text: "Revisa bien tu pasaporte <span class='nx'>antes de</span> <span class='v-inf'>salir</span> hacia el aeropuerto.", note: "Mismo sujeto (tú revisas / tú sales). Sin «que»." },
+                    { text: "Siempre me lavo los dientes <span class='nx'>antes de</span> <span class='v-inf'>acostarme</span>.", note: "Rutina con verbo reflexivo adaptado al sujeto (yo → acostarme)." },
+                    { text: "<span class='nx'>Antes de</span> <span class='v-inf'>comprar</span> el coche, probamos varios modelos distintos.", note: "Acción pasada con el mismo sujeto (nosotros)." },
+                    { text: "Apaga todas las luces <span class='nx'>antes de</span> <span class='v-inf'>cerrar</span> la oficina.", note: "Orden futura con el mismo sujeto (tú)." },
+                    { text: "<span class='nx'>Antes de</span> <span class='v-inf'>empezar</span> a comer, brindamos por el cumpleaños de Ana.", note: "Momento puntual pasado (nosotros)." }
+                ]
+            },
+            {
+                name: "Después de",
+                tag: "Posterioridad sin «que» (mismo sujeto)",
+                desc: "Usamos <strong>«después de» + Infinitivo</strong> cuando no lleva <em>«que»</em> y el sujeto de las dos acciones es la misma persona.",
+                examples: [
+                    { text: "<span class='nx'>Después de</span> <span class='v-inf'>cenar</span>, saldremos a dar un paseo por el centro.", note: "Idea futura, pero va en infinitivo porque no hay «que» y el sujeto es el mismo (nosotros)." },
+                    { text: "<span class='nx'>Después de</span> <span class='v-inf'>terminar</span> la universidad, encontró trabajo en Madrid.", note: "Acción pasada con el mismo sujeto (él/ella)." },
+                    { text: "Me gusta descansar veinte minutos <span class='nx'>después de</span> <span class='v-inf'>almorzar</span>.", note: "Hábito presente con el mismo sujeto (yo)." },
+                    { text: "<span class='nx'>Después de</span> <span class='v-inf'>correr</span> diez kilómetros, bebimos mucha agua.", note: "Secuencia pasada (nosotros corrimos / nosotros bebimos)." },
+                    { text: "Te llamaré <span class='nx'>después de</span> <span class='v-inf'>hablar</span> con el director.", note: "Plan futuro con el mismo sujeto (yo)." }
+                ]
+            },
+            {
+                name: "Nada más",
+                tag: "Inmediatez absoluta (momento puntual)",
+                desc: "Usamos <strong>«nada más» + Infinitivo</strong> para indicar que una acción ocurre inmediatamente después de otra, sin perder ni un segundo (equivale a «en cuanto»).",
+                examples: [
+                    { text: "<span class='nx'>Nada más</span> <span class='v-inf'>bajar</span> del avión, encendí mi teléfono móvil.", note: "Inmediatez absoluta en un momento puntual pasado." },
+                    { text: "<span class='nx'>Nada más</span> <span class='v-inf'>llegar</span> a la estación, compramos los billetes de vuelta.", note: "Acción inmediata en el pasado (nosotros)." },
+                    { text: "<span class='nx'>Nada más</span> <span class='v-inf'>despertarme</span>, abro las ventanas para ventilar la casa.", note: "Inmediatez como rutina diaria (yo)." },
+                    { text: "El bebé se quedó dormido <span class='nx'>nada más</span> <span class='v-inf'>tomar</span> su biberón.", note: "Momento puntual pasado." },
+                    { text: "<span class='nx'>Nada más</span> <span class='v-inf'>escuchar</span> la noticia, fuimos a felicitarla.", note: "Reacción instantánea en el pasado." }
+                ]
+            },
+            {
+                name: "Hasta",
+                tag: "Límite de acción sin «que» (mismo sujeto)",
+                desc: "Usamos <strong>«hasta» + Infinitivo</strong> (sin la palabra <em>«que»</em>) cuando el mismo sujeto mantiene una acción hasta alcanzar un objetivo o límite.",
+                examples: [
+                    { text: "Practicamos la pronunciación <span class='nx'>hasta</span> <span class='v-inf'>dominar</span> el sonido de la erre.", note: "Mismo sujeto (nosotros practicamos / nosotros dominamos)." },
+                    { text: "Caminaron por el sendero <span class='nx'>hasta</span> <span class='v-inf'>llegar</span> a la cima de la montaña.", note: "Acción pasada hasta alcanzar un destino (ellos)." },
+                    { text: "No pararé de estudiar <span class='nx'>hasta</span> <span class='v-inf'>aprobar</span> el examen oficial.", note: "Determinación futura con el mismo sujeto (yo)." },
+                    { text: "Mezcla bien los ingredientes <span class='nx'>hasta</span> <span class='v-inf'>conseguir</span> una crema suave.", note: "Instrucción de cocina con el mismo sujeto (tú)." },
+                    { text: "Ayer leí el libro <span class='nx'>hasta</span> <span class='v-inf'>terminar</span> el último capítulo.", note: "Hecho pasado terminado (yo)." }
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // DATOS BLOQUE 3: PRESENTE DE SUBJUNTIVO (8 CONECTORES x 5 EJEMPLOS)
+        // ---------------------------------------------------------------------
+        const dataSubjuntivo = [
+            {
+                name: "Cuando",
+                tag: "Momento futuro (todavía no ha ocurrido)",
+                desc: "Usamos <strong>«cuando» + Presente de Subjuntivo</strong> para situar una acción en el futuro. La acción del verbo aún no es realidad en el momento en que hablamos.",
+                examples: [
+                    { text: "<span class='nx'>Cuando</span> <span class='v-sub'>llegues</span> a casa esta noche, envíame un mensaje.", note: "Todavía estás fuera; llegar a casa es futuro (llegar → llegues)." },
+                    { text: "<span class='nx'>Cuando</span> <span class='v-sub'>tenga</span> vacaciones en agosto, viajaré por el norte de España.", note: "Plan futuro (tener → yo tenga)." },
+                    { text: "Hablaremos de ese tema <span class='nx'>cuando</span> <span class='v-sub'>estemos</span> más tranquilos.", note: "Proyección hacia un momento futuro (estar → estemos)." },
+                    { text: "<span class='nx'>Cuando</span> <span class='v-sub'>cumplas</span> dieciocho años, podrás sacar el carné de conducir.", note: "Evento futuro que aún no ha sucedido (cumplir → cumplas)." },
+                    { text: "Avísame <span class='nx'>cuando</span> el paquete <span class='v-sub'>llegue</span> a la oficina.", note: "El paquete todavía no ha llegado (llegar → llegue)." }
+                ]
+            },
+            {
+                name: "Mientras",
+                tag: "Simultaneidad en el futuro",
+                desc: "Usamos <strong>«mientras» + Presente de Subjuntivo</strong> para referirnos a un período de tiempo futuro durante el cual ocurrirá otra acción.",
+                examples: [
+                    { text: "<span class='nx'>Mientras</span> <span class='v-sub'>vivas</span> en esta ciudad, puedes contar con mi ayuda.", note: "Nos proyectamos hacia el tiempo futuro que vivirás aquí (vivir → vivas)." },
+                    { text: "Yo prepararé la mesa <span class='nx'>mientras</span> tú <span class='v-sub'>termines</span> de ducharte.", note: "Dos acciones simultáneas que ocurrirán dentro de un rato (terminar → termines)." },
+                    { text: "Cuida bien de las plantas <span class='nx'>mientras</span> nosotros <span class='v-sub'>estemos</span> de viaje.", note: "Instrucción para un período futuro (estar → estemos)." },
+                    { text: "<span class='nx'>Mientras</span> <span class='v-sub'>dure</span> el curso de verano, practicaremos español todos los días.", note: "El curso aún no ha terminado o empieza pronto (durar → dure)." },
+                    { text: "Quédate en la sala de espera <span class='nx'>mientras</span> la doctora <span class='v-sub'>revise</span> tus análisis.", note: "Acción pendiente en el futuro inmediato (revisar → revise)." }
+                ]
+            },
+            {
+                name: "Después de que",
+                tag: "Posterioridad en el futuro (dos sujetos)",
+                desc: "Usamos <strong>«después de que» + Presente de Subjuntivo</strong> cuando una acción ocurrirá en el futuro después de otra, especialmente con dos sujetos diferentes.",
+                examples: [
+                    { text: "Saldremos a celebrar <span class='nx'>después de que</span> <span class='v-sub'>salgan</span> las notas del examen.", note: "Las notas aún no han salido; es futuro (salir → salgan)." },
+                    { text: "<span class='nx'>Después de que</span> <span class='v-sub'>aterrice</span> el avión, recogeremos las maletas.", note: "El avión todavía está volando (aterrizar → aterrice)." },
+                    { text: "Te prestaré el libro <span class='nx'>después de que</span> lo <span class='v-sub'>lea</span> mi hermana.", note: "Dos sujetos (yo / mi hermana) y acción futura (leer → lea)." },
+                    { text: "Empezaremos la reunión <span class='nx'>después de que</span> <span class='v-sub'>vuelvan</span> todos del descanso.", note: "Acción futura pendiente (volver → vuelvan)." },
+                    { text: "Iremos al parque <span class='nx'>después de que</span> <span class='v-sub'>pare</span> de llover.", note: "Esperamos un cambio futuro del tiempo (parar → pare)." }
+                ]
+            },
+            {
+                name: "Hasta que",
+                tag: "Límite temporal en el futuro",
+                desc: "Usamos <strong>«hasta que» + Presente de Subjuntivo</strong> para indicar el límite futuro en el que terminará una acción pendiente.",
+                examples: [
+                    { text: "No te vayas de la consulta <span class='nx'>hasta que</span> el médico te <span class='v-sub'>dé</span> la receta.", note: "El médico aún no te ha dado la receta (dar → dé)." },
+                    { text: "Esperaremos en la puerta del teatro <span class='nx'>hasta que</span> <span class='v-sub'>lleguen</span> nuestros amigos.", note: "Límite futuro (llegar → lleguen)." },
+                    { text: "No podemos servir la comida <span class='nx'>hasta que</span> <span class='v-sub'>estén</span> todos sentados a la mesa.", note: "Condición temporal futura (estar → estén)." },
+                    { text: "Seguiré practicando español <span class='nx'>hasta que</span> <span class='v-sub'>hable</span> con total fluidez.", note: "Objetivo futuro (hablar → hable)." },
+                    { text: "No abras el horno <span class='nx'>hasta que</span> el pastel <span class='v-sub'>suba</span> por completo.", note: "Instrucción de cocina mirando al futuro (subir → suba)." }
+                ]
+            },
+            {
+                name: "Antes de que",
+                tag: "SIEMPRE con Subjuntivo (dos sujetos)",
+                desc: "<strong>«Antes de que»</strong> es un conector especial: siempre exige <strong>Subjuntivo</strong> porque la acción todavía no ha sucedido cuando ocurre la acción principal.",
+                examples: [
+                    { text: "Vamos a recoger la ropa del jardín <span class='nx'>antes de que</span> <span class='v-sub'>empiece</span> a llover.", note: "Dos sujetos (nosotros / la lluvia) + antes de que → Subjuntivo (empiece)." },
+                    { text: "Llama a tus abuelos <span class='nx'>antes de que</span> se <span class='v-sub'>acuesten</span>.", note: "Dos sujetos (tú / ellos) + antes de que → Subjuntivo (acuesten)." },
+                    { text: "Quiero terminar este informe <span class='nx'>antes de que</span> <span class='v-sub'>venga</span> el jefe.", note: "El jefe todavía no ha venido (venir → venga)." },
+                    { text: "Compra las entradas hoy <span class='nx'>antes de que</span> se <span class='v-sub'>agoten</span>.", note: "Prevención futura (agotarse → agoten)." },
+                    { text: "Saldremos temprano de casa <span class='nx'>antes de que</span> <span class='v-sub'>haya</span> mucho tráfico.", note: "Anticipación futura (haber → haya)." }
+                ]
+            },
+            {
+                name: "En cuanto",
+                tag: "Inmediatez en el futuro",
+                desc: "Usamos <strong>«en cuanto» + Presente de Subjuntivo</strong> para expresar que una acción futura ocurrirá inmediatamente después de otra.",
+                examples: [
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-sub'>salga</span> el sol, iremos a caminar por la playa.", note: "Ahora está nublado; acción futura inmediata (salir → salga)." },
+                    { text: "Te enviaré el documento <span class='nx'>en cuanto</span> lo <span class='v-sub'>tenga</span> listo.", note: "Todavía lo estoy preparando (tener → tenga)." },
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-sub'>aterrice</span> tu vuelo, mándame un mensaje.", note: "Orden futura inmediata (aterrizar → aterrice)." },
+                    { text: "Serviremos los aperitivos <span class='nx'>en cuanto</span> <span class='v-sub'>lleguen</span> los primeros invitados.", note: "Plan futuro inmediato (llegar → lleguen)." },
+                    { text: "<span class='nx'>En cuanto</span> <span class='v-sub'>sepa</span> la respuesta, te llamaré para contártelo.", note: "Aún no sé la respuesta (saber → sepa)." }
+                ]
+            },
+            {
+                name: "Siempre que",
+                tag: "Frecuencia o condición futura",
+                desc: "Usamos <strong>«siempre que» + Presente de Subjuntivo</strong> para referirnos a todas las veces que algo ocurra en el futuro (o como condición futura).",
+                examples: [
+                    { text: "<span class='nx'>Siempre que</span> <span class='v-sub'>vengas</span> a mi ciudad en el futuro, tienes una habitación en mi casa.", note: "Invitación abierta hacia el futuro (venir → vengas)." },
+                    { text: "Llámame <span class='nx'>siempre que</span> <span class='v-sub'>necesites</span> ayuda con tus estudios.", note: "Ofrecimiento para ocasiones futuras (necesitar → necesites)." },
+                    { text: "Podrás salir con tus amigos <span class='nx'>siempre que</span> <span class='v-sub'>termines</span> primero tus deberes.", note: "Condición temporal futura (terminar → termines)." },
+                    { text: "<span class='nx'>Siempre que</span> <span class='v-sub'>tengas</span> alguna duda en clase, levanta la mano sin miedo.", note: "Consejo para futuras clases (tener → tengas)." },
+                    { text: "Te acompañaré al médico <span class='nx'>siempre que</span> <span class='v-sub'>quieras</span>.", note: "Disposición futura (querer → quieras)." }
+                ]
+            },
+            {
+                name: "Tan pronto como",
+                tag: "Sinónimo de «en cuanto» (futuro inmediato)",
+                desc: "Usamos <strong>«tan pronto como» + Presente de Subjuntivo</strong> con el mismo valor que <em>«en cuanto»</em>: inmediatez total en el futuro.",
+                examples: [
+                    { text: "<span class='nx'>Tan pronto como</span> <span class='v-sub'>sepamos</span> la fecha del concierto, compraremos las entradas.", note: "Inmediatez futura (saber → sepamos)." },
+                    { text: "Le prometí a mi madre que la llamaré <span class='nx'>tan pronto como</span> <span class='v-sub'>esté</span> en el hotel.", note: "Acción futura pendiente (estar → esté)." },
+                    { text: "<span class='nx'>Tan pronto como</span> <span class='v-sub'>acabe</span> la película, iremos a cenar.", note: "La película todavía no ha acabado (acabar → acabe)." },
+                    { text: "Avísanos <span class='nx'>tan pronto como</span> <span class='v-sub'>recibas</span> el correo de confirmación.", note: "Petición futura inmediata (recibir → recibas)." },
+                    { text: "<span class='nx'>Tan pronto como</span> <span class='v-sub'>baje</span> la fiebre, podrás salir a dar un paseo corto.", note: "Cambio futuro esperado (bajar → baje)." }
+                ]
+            }
+        ];
+
+        // Función para renderizar las fichas desplegables de cada bloque
+        function renderConnectorsBlock(containerId, items) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const examplesHtml = item.examples.map((ex, i) => `
+                    <div class="example-item">
+                        <p class="example-sentence"><strong>${i + 1}.</strong> ${ex.text}</p>
+                        <p class="example-note">💡 ${ex.note}</p>
+                    </div>
+                `).join('');
+
+                const card = document.createElement('article');
+                card.className = 'connector-card';
+                card.innerHTML = `
+                    <div class="connector-top">
+                        <div class="connector-title-wrap">
+                            <span class="connector-idx">${index + 1}</span>
+                            <h3 class="connector-name">${item.name}</h3>
+                        </div>
+                        <span class="connector-tag">${item.tag}</span>
+                    </div>
+                    <p class="connector-desc">${item.desc}</p>
+                    <details class="examples-drawer">
+                        <summary>
+                            <span>📂 Ver 5 ejemplos desplegables con «${item.name}»</span>
+                            <span class="chevron">▼</span>
+                        </summary>
+                        <div class="examples-list">
+                            ${examplesHtml}
+                        </div>
+                    </details>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Abrir o cerrar todos los desplegables de un bloque
+        function toggleBlockDrawers(blockId, shouldOpen) {
+            const block = document.getElementById(blockId);
+            const drawers = block.querySelectorAll('details.examples-drawer');
+            drawers.forEach(d => {
+                d.open = shouldOpen;
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // BLOQUE 4: LECTURA COMPRENSIVA INTERACTIVA
+        // ---------------------------------------------------------------------
+        let highlightActive = false;
+        function toggleHighlight() {
+            highlightActive = !highlightActive;
+            const btn = document.getElementById('btn-hl');
+            const legend = document.getElementById('legend-bar');
+
+            if (highlightActive) {
+                document.body.classList.add('hl-on');
+                legend.classList.add('visible');
+                btn.textContent = 'Ocultar resaltado de tiempos';
+            } else {
+                document.body.classList.remove('hl-on');
+                legend.classList.remove('visible');
+                btn.textContent = '✨ Resaltar tiempos en el texto';
+            }
+        }
+
+        const readingQuizData = [
+            {
+                id: 'rq1',
+                q: "1. ¿Qué hace Clara normalmente antes de comprar los billetes de tren?",
+                options: [
+                    "Llama a su madre para pedirle consejo.",
+                    "Investiga los barrios más tranquilos y apunta cafeterías con encanto.",
+                    "Prepara la maleta y compra entradas para museos."
+                ],
+                correct: 1,
+                exp: "¡Correcto! En el primer párrafo dice: <em>«antes de comprar los billetes de tren, investiga en internet los barrios más tranquilos y apunta en una libreta las cafeterías con encanto»</em>. Usa <strong>Infinitivo (comprar)</strong> porque el sujeto es el mismo (Clara)."
+            },
+            {
+                id: 'rq2',
+                q: "2. En «Cuando organiza una escapada, siempre sigue el mismo ritual», ¿por qué se usa Indicativo (organiza)?",
+                options: [
+                    "Porque habla de su viaje futuro a Granada.",
+                    "Porque expresa una costumbre o rutina habitual en el presente.",
+                    "Porque es una acción que ocurrió solo una vez."
+                ],
+                correct: 1,
+                exp: "¡Exacto! La expresión <em>«Normalmente... siempre sigue el mismo ritual»</em> indica un hábito repetido, por eso corresponde al Bloque 1: <strong>Modo Indicativo</strong>."
+            },
+            {
+                id: 'rq3',
+                q: "3. ¿Qué hizo Clara en Toledo el mes pasado cuando empezó a llover?",
+                options: [
+                    "Volvió inmediatamente a la estación de tren.",
+                    "Entró en una librería antigua y leyó hasta que paró la lluvia.",
+                    "Subió directamente a un mirador a hacer fotos."
+                ],
+                correct: 1,
+                exp: "¡Muy bien! El texto dice: <em>«estuvo leyendo hasta que dejó de llover»</em>. Aquí <em>hasta que dejó</em> va en <strong>Indicativo (Pretérito Indefinido)</strong> porque es un hecho pasado real."
+            },
+            {
+                id: 'rq4',
+                q: "4. ¿Por qué en «Nada más llegar a la estación, dejó su mochila» usamos el Infinitivo (llegar)?",
+                options: [
+                    "Porque «nada más» siempre se construye con Infinitivo para expresar inmediatez.",
+                    "Porque todavía no ha llegado a Toledo.",
+                    "Porque hay dos sujetos diferentes en la frase."
+                ],
+                correct: 0,
+                exp: "¡Correcto! Tal como vimos en el Bloque 2, <em>nada más + infinitivo</em> expresa inmediatez absoluta en un momento puntual."
+            },
+            {
+                id: 'rq5',
+                q: "5. En el último párrafo, ¿por qué usamos Presente de Subjuntivo en «termine», «llegue», «aterrice» y «conozca»?",
+                options: [
+                    "Porque Clara ya está en Granada en este momento.",
+                    "Porque son planes y acciones futuras que todavía no han sucedido.",
+                    "Porque son rutinas que Clara hace todos los viernes."
+                ],
+                correct: 1,
+                exp: "¡Excelente! Clara todavía está trabajando en la oficina; el viaje a Granada es futuro. Por eso aplicamos la regla del Bloque 3: <strong>Presente de Subjuntivo</strong>."
+            },
+            {
+                id: 'rq6',
+                q: "6. ¿Cuándo llamará Clara a su madre durante su viaje a Granada?",
+                options: [
+                    "Antes de subir al avión.",
+                    "Inmediatamente después de estar instalada en el hotel.",
+                    "Cuando regrese de visitar la Alhambra."
+                ],
+                correct: 1,
+                exp: "¡Así es! El texto dice: <em>«la llamará tan pronto como esté instalada en el hotel»</em>."
+            }
+        ];
+
+        let readingState = {};
+
+        function renderReadingQuiz() {
+            const box = document.getElementById('reading-questions');
+            box.innerHTML = '';
+
+            readingQuizData.forEach(item => {
+                const chosen = readingState[item.id];
+                const answered = chosen !== undefined;
+                const isOk = chosen === item.correct;
+
+                const card = document.createElement('div');
+                card.className = `quiz-card ${!answered ? '' : isOk ? 'state-ok' : 'state-err'}`;
+
+                const btns = item.options.map((opt, idx) => {
+                    let cls = 'opt-btn';
+                    let mark = '';
+                    if (answered) {
+                        if (idx === item.correct) { cls += ' chosen-ok'; mark = '✓ '; }
+                        else if (idx === chosen && !isOk) { cls += ' chosen-err'; mark = '✕ '; }
+                    }
+                    return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerReading('${item.id}', ${idx})">${mark}${opt}</button>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <p style="font-weight: 700; font-size: 0.96rem;">${item.q}</p>
+                    <div class="options-row">${btns}</div>
+                    ${answered ? `<div class="feedback-msg ${isOk ? 'ok' : 'err'}">${item.exp}</div>` : ''}
+                `;
+                box.appendChild(card);
+            });
+
+            const count = readingQuizData.filter(q => readingState[q.id] === q.correct).length;
+            document.getElementById('read-score').textContent = `Aciertos: ${count} / ${readingQuizData.length}`;
+        }
+
+        function answerReading(id, idx) {
+            if (readingState[id] !== undefined) return;
+            readingState[id] = idx;
+            renderReadingQuiz();
+        }
+
+        // ---------------------------------------------------------------------
+        // BLOQUE 5: BANCO DE 16 EJERCICIOS (PARTE A + PARTE B)
+        // ---------------------------------------------------------------------
+        const partAData = [
+            {
+                id: 1,
+                hint: "Bloque 3: Idea de futuro inmediato",
+                sentence: "Avísame por mensaje en cuanto _______ al aeropuerto.",
+                options: ["llegas", "llegarás", "llegues"],
+                correct: 2,
+                exp: "¡Correcto! Usamos <strong>Presente de Subjuntivo (llegues)</strong> porque aún no has llegado (acción futura). Nunca usamos futuro tras <em>en cuanto</em>."
+            },
+            {
+                id: 2,
+                hint: "Bloque 1: Rutina habitual en presente",
+                sentence: "Siempre que _______ a casa de mis abuelos los domingos, cocinan paella.",
+                options: ["voy", "vaya", "ir"],
+                correct: 0,
+                exp: "¡Exacto! <em>«Los domingos»</em> indica un hábito repetido en presente → <strong>Indicativo (voy)</strong>."
+            },
+            {
+                id: 3,
+                hint: "Bloque 2: Mismo sujeto + conector sin «que»",
+                sentence: "Después de _______ el informe, lo enviaré al director por correo.",
+                options: ["revise", "revisar", "reviso"],
+                correct: 1,
+                exp: "¡Muy bien! El conector <em>después de</em> no lleva <em>«que»</em> y el sujeto es el mismo (yo) → <strong>Infinitivo (revisar)</strong>."
+            },
+            {
+                id: 4,
+                hint: "Bloque 3: «Antes de que» + dos sujetos",
+                sentence: "Voy a cerrar las ventanas antes de que _______ a llover fuerte.",
+                options: ["empieza", "empezar", "empiece"],
+                correct: 2,
+                exp: "¡Perfecto! <em>Antes de que</em> con dos sujetos distintos (yo / la lluvia) siempre exige <strong>Presente de Subjuntivo (empiece)</strong>."
+            },
+            {
+                id: 5,
+                hint: "Bloque 2: Momento puntual en el pasado",
+                sentence: "Al _______ la puerta del apartamento, vimos una carta en el suelo.",
+                options: ["abrir", "abramos", "abrimos"],
+                correct: 0,
+                exp: "¡Genial! <em>Al + infinitivo (abrir)</em> expresa un momento puntual pasado (equivale a <em>«cuando abrimos»</em>)."
+            },
+            {
+                id: 6,
+                hint: "Bloque 3: Límite temporal futuro",
+                sentence: "No podemos salir de la sala hasta que _______ el examen todos los alumnos.",
+                options: ["terminan", "terminen", "terminarán"],
+                correct: 1,
+                exp: "¡Así es! La finalización del examen todavía no ha ocurrido (futuro) → <strong>Presente de Subjuntivo (terminen)</strong>."
+            },
+            {
+                id: 7,
+                hint: "Bloque 1: Secuencia terminada en el pasado",
+                sentence: "Ayer, después de que _______ la reunión, fuimos todos a tomar un café.",
+                options: ["acabó", "acabe", "acabar"],
+                correct: 0,
+                exp: "¡Correcto! La palabra <em>«Ayer»</em> sitúa la acción en un pasado real y terminado → <strong>Indicativo (acabó)</strong>."
+            },
+            {
+                id: 8,
+                hint: "Bloque 2: Inmediatez en el pasado",
+                sentence: "Nada más _______ la noticia en la radio, llamé a mi hermana para contársela.",
+                options: ["escuche", "escuché", "escuchar"],
+                correct: 2,
+                exp: "¡Excelente! El conector <em>nada más</em> siempre va seguido de <strong>Infinitivo (escuchar)</strong>."
+            }
+        ];
+
+        const partBData = [
+            {
+                id: 9,
+                inf: "tener / tú",
+                hint: "Futuro (Bloque 3 • Irregular: yo tengo → ...)",
+                before: "Cuando",
+                after: "tiempo libre esta tarde, ayúdame con la mudanza, por favor.",
+                accepted: ["tengas"],
+                display: "tengas",
+                exp: "¡Muy bien! Es una petición para esta tarde (futuro) → <strong>tengas</strong> (Presente de Subjuntivo)."
+            },
+            {
+                id: 10,
+                inf: "saber / nosotros",
+                hint: "Futuro inmediato (Bloque 3 • Irregular: sé → ...)",
+                before: "Tan pronto como",
+                after: "los resultados médicos, te llamaremos.",
+                accepted: ["sepamos"],
+                display: "sepamos",
+                exp: "¡Perfecto! Todavía no sabemos los resultados (futuro) → <strong>sepamos</strong>."
+            },
+            {
+                id: 11,
+                inf: "acostarse / yo",
+                hint: "Mismo sujeto + conector sin «que» (Bloque 2 • Infinitivo reflexivo)",
+                before: "Todas las noches, antes de",
+                after: ", leo diez páginas de una novela.",
+                accepted: ["acostarme"],
+                display: "acostarme",
+                exp: "¡Excelente! <em>Antes de</em> sin <em>«que»</em> + mismo sujeto (yo) → <strong>acostarme</strong> (Infinitivo)."
+            },
+            {
+                id: 12,
+                inf: "llegar / ellos",
+                hint: "Futuro (Bloque 3 • Cambio ortográfico g → gu)",
+                before: "En cuanto",
+                after: "los invitados a la fiesta, serviremos los aperitivos.",
+                accepted: ["lleguen"],
+                display: "lleguen",
+                exp: "¡Genial! Los invitados aún no han llegado (futuro) → <strong>lleguen</strong>."
+            },
+            {
+                id: 13,
+                inf: "estar / tú",
+                hint: "Futuro (Bloque 3 • Lleva tilde en la última sílaba)",
+                before: "Mientras",
+                after: "de vacaciones en México, mándanos muchas fotos.",
+                accepted: ["estés", "estes"],
+                display: "estés",
+                exp: "¡Correcto! Hablamos de tus próximas vacaciones (futuro) → <strong>estés</strong>."
+            },
+            {
+                id: 14,
+                inf: "llover",
+                hint: "Rutina habitual en presente (Bloque 1 • Indicativo)",
+                before: "En mi ciudad, siempre que",
+                after: "mucho, el transporte público va más lento.",
+                accepted: ["llueve"],
+                display: "llueve",
+                exp: "¡Muy bien! Es una costumbre o hecho habitual en presente → <strong>llueve</strong> (Indicativo)."
+            },
+            {
+                id: 15,
+                inf: "venir / ella",
+                hint: "Futuro (Bloque 3 • Irregular: yo vengo → ...)",
+                before: "No empezaremos a cenar hasta que",
+                after: "tu madre del trabajo.",
+                accepted: ["venga"],
+                display: "venga",
+                exp: "¡Exacto! Tu madre todavía está trabajando (futuro) → <strong>venga</strong>."
+            },
+            {
+                id: 16,
+                inf: "hacer / tú",
+                hint: "Futuro (Bloque 3 • Irregular: yo hago → ...)",
+                before: "Cuando",
+                after: "la compra en el supermercado, no te olvides de traer pan.",
+                accepted: ["hagas"],
+                display: "hagas",
+                exp: "¡Fantástico! Todavía no has ido al supermercado (futuro) → <strong>hagas</strong>."
+            }
+        ];
+
+        let stateA = {};
+        let stateB = {};
+        let focusedInput = null;
+
+        function renderPartA() {
+            const box = document.getElementById('partA-container');
+            box.innerHTML = '';
+
+            partAData.forEach((item, i) => {
+                const rec = stateA[item.id];
+                const answered = rec !== undefined;
+
+                const card = document.createElement('div');
+                card.className = `quiz-card ${!answered ? '' : rec.ok ? 'state-ok' : 'state-err'}`;
+
+                const sentence = answered
+                    ? item.sentence.replace('_______', `<strong style="text-decoration: underline;">${item.options[item.correct]}</strong>`)
+                    : item.sentence.replace('_______', '________');
+
+                const btns = item.options.map((opt, idx) => {
+                    let cls = 'opt-btn';
+                    let mark = '';
+                    if (answered) {
+                        if (idx === item.correct) { cls += ' chosen-ok'; mark = '✓ '; }
+                        else if (idx === rec.idx && !rec.ok) { cls += ' chosen-err'; mark = '✕ '; }
+                    }
+                    return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="chooseA(${item.id}, ${idx})">${mark}${opt}</button>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="quiz-meta">
+                        <span class="q-num">Ejercicio ${i + 1}</span>
+                        <span style="color: #64748b;">${item.hint}</span>
+                    </div>
+                    <p style="font-size: 0.98rem;">${sentence}</p>
+                    <div class="options-row">${btns}</div>
+                    ${answered ? `<div class="feedback-msg ${rec.ok ? 'ok' : 'err'}">${item.exp}</div>` : ''}
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        function chooseA(id, idx) {
+            if (stateA[id] !== undefined) return;
+            const item = partAData.find(x => x.id === id);
+            stateA[id] = { idx, ok: idx === item.correct };
+            renderPartA();
+            updateScore();
+        }
+
+        function renderPartB() {
+            const box = document.getElementById('partB-container');
+            box.innerHTML = '';
+
+            partBData.forEach((item, i) => {
+                const rec = stateB[item.id] || { text: '', ok: null, hintOpen: false };
+                const checked = rec.ok !== null;
+
+                const card = document.createElement('div');
+                card.className = `quiz-card ${!checked ? '' : rec.ok ? 'state-ok' : 'state-err'}`;
+
+                const inputCls = `fill-input ${!checked ? '' : rec.ok ? 'input-ok' : 'input-err'}`;
+
+                card.innerHTML = `
+                    <div class="quiz-meta">
+                        <span class="q-num">Ejercicio ${i + 9}</span>
+                        ${!checked ? `<button type="button" style="background:none; border:none; color:#b45309; font-weight:700; cursor:pointer; text-decoration:underline;" onclick="toggleHintB(${item.id})">💡 Ver pista</button>` : ''}
+                    </div>
+                    <form class="fill-form" onsubmit="verifyB(event, ${item.id})">
+                        <span>${item.before}</span>
+                        <input
+                            type="text"
+                            id="inp-${item.id}"
+                            class="${inputCls}"
+                            value="${rec.text}"
+                            placeholder="(${item.inf})"
+                            ${checked ? 'disabled' : ''}
+                            autocomplete="off"
+                            spellcheck="false"
+                            onfocus="focusedInput = 'inp-${item.id}'"
+                            oninput="saveTextB(${item.id}, this.value)"
+                        />
+                        <span>${item.after}</span>
+                        ${!checked ? `<button type="submit" class="btn-check">Comprobar</button>` : ''}
+                    </form>
+                    ${rec.hintOpen && !checked ? `<div class="hint-inline">💡 ${item.hint}</div>` : ''}
+                    ${checked ? `<div class="feedback-msg ${rec.ok ? 'ok' : 'err'}">${!rec.ok ? `<strong>Respuesta correcta:</strong> ${item.display}<br>` : ''}${item.exp}</div>` : ''}
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        function saveTextB(id, val) {
+            if (!stateB[id]) stateB[id] = { text: val, ok: null, hintOpen: false };
+            else stateB[id].text = val;
+        }
+
+        function toggleHintB(id) {
+            if (!stateB[id]) stateB[id] = { text: '', ok: null, hintOpen: true };
+            else stateB[id].hintOpen = !stateB[id].hintOpen;
+            renderPartB();
+        }
+
+        function verifyB(e, id) {
+            e.preventDefault();
+            const item = partBData.find(x => x.id === id);
+            const inp = document.getElementById(`inp-${id}`);
+            const val = inp.value.trim().toLowerCase();
+            if (!val) { inp.focus(); return; }
+
+            const ok = item.accepted.some(a => a.toLowerCase() === val);
+            stateB[id] = { text: inp.value.trim(), ok, hintOpen: false };
+            renderPartB();
+            updateScore();
+        }
+
+        function insertChar(ch) {
+            if (!focusedInput) return;
+            const inp = document.getElementById(focusedInput);
+            if (!inp || inp.disabled) return;
+            const s = inp.selectionStart;
+            const e = inp.selectionEnd;
+            inp.value = inp.value.slice(0, s) + ch + inp.value.slice(e);
+            inp.focus();
+            inp.setSelectionRange(s + 1, s + 1);
+            const id = parseInt(focusedInput.replace('inp-', ''), 10);
+            saveTextB(id, inp.value);
+        }
+
+        function updateScore() {
+            const okA = Object.values(stateA).filter(x => x.ok).length;
+            const okB = Object.values(stateB).filter(x => x.ok === true).length;
+            const doneA = Object.keys(stateA).length;
+            const doneB = Object.values(stateB).filter(x => x.ok !== null).length;
+
+            document.getElementById('total-score').textContent = `${okA + okB} / 16`;
+            document.getElementById('progress-fill').style.width = `${Math.round(((doneA + doneB) / 16) * 100)}%`;
+        }
+
+        function resetQuiz() {
+            stateA = {};
+            stateB = {};
+            focusedInput = null;
+            renderPartA();
+            renderPartB();
+            updateScore();
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            renderConnectorsBlock('connectors-ind', dataIndicativo);
+            renderConnectorsBlock('connectors-inf', dataInfinitivo);
+            renderConnectorsBlock('connectors-sub', dataSubjuntivo);
+            renderReadingQuiz();
+            renderPartA();
+            renderPartB();
+            updateScore();
+        });
+    </script>
+</body>
+</html>
